@@ -1,0 +1,56 @@
+# Schema Version Configuration
+# Defines which tables are available in each schema version
+#
+# Format:
+#   version_number:
+#     tables: [list of table names]
+#     description: "Human readable description"
+
+25:
+  tables:
+    - devices
+    - events
+    - sites
+    - systems
+    - inspections
+    - device_inspections
+    - cf_templates
+    - device_types
+  description: "Base schema with core tables"
+
+26:
+  tables:
+    - devices
+    - events
+    - sites
+    - systems
+    - inspections
+    - device_inspections
+    - cf_templates
+    - device_types
+    - jobs
+    - floors
+    - job_labels
+    - job_status_options
+    - notes
+    - signatures
+  description: "Added job management and notes/signatures"
+
+# Future schema versions can be added here:
+# 27:
+#   tables:
+#     - devices
+#     - events
+#     # ... all previous tables
+#     - new_table_1
+#     - new_table_2
+#   description: "Added new features"
+#
+# 29:
+#   tables:
+#     - devices
+#     - events
+#     # ... all previous tables
+#     - another_new_table
+#   description: "Another update"
+

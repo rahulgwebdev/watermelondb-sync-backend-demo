@@ -1,0 +1,89 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "fileutils"
+
+puts "🚀 WatermelonDB Sync Backend - Quick Start"
+puts "=" * 50
+puts ""
+
+# Check Ruby version
+ruby_version = RUBY_VERSION
+required_version = "3.4.0"
+
+if Gem::Version.new(ruby_version) < Gem::Version.new(required_version)
+  puts "❌ Ruby version #{ruby_version} is too old. Please upgrade to #{required_version} or higher."
+  exit 1
+end
+
+puts "✅ Ruby version: #{ruby_version}"
+
+# Check if bundler is installed
+unless system("gem list bundler -i > /dev/null 2>&1")
+  puts "📦 Installing bundler..."
+  system("gem install bundler")
+end
+
+puts "✅ Bundler installed"
+
+# Install dependencies
+puts ""
+puts "📦 Installing dependencies..."
+unless system("bundle install")
+  puts "❌ Failed to install dependencies"
+  exit 1
+end
+
+puts "✅ Dependencies installed"
+
+# Setup database
+puts ""
+puts "🗄️  Setting up database..."
+
+if File.exist?("storage/development.sqlite3")
+  print "Database already exists. Reset it? (y/N): "
+  response = gets.chomp.downcase
+  
+  if response == "y" || response == "yes"
+    puts "Resetting database..."
+    system("bin/rails db:drop db:create db:migrate db:seed")
+  else
+    puts "Skipping database reset"
+  end
+else
+  unless system("bin/rails db:create db:migrate db:seed")
+    puts "❌ Failed to setup database"
+    exit 1
+  end
+end
+
+puts "✅ Database ready"
+
+# Print success message
+puts ""
+puts "=" * 50
+puts "🎉 Setup complete!"
+puts ""
+puts "To start the server, run:"
+puts "  bin/rails server"
+puts ""
+puts "The API will be available at:"
+puts "  http://localhost:3000"
+puts ""
+puts "API Endpoints:"
+puts "  POST /api/v1/sync/pull/:timestamp   - Pull changes from server"
+puts "  POST /api/v1/sync/push   - Push changes to server"
+puts "  POST /api/v1/sync        - Combined push and pull"
+puts ""
+puts "Test the API:"
+puts "  curl http://localhost:3000/up"
+puts '  curl -X POST "http://localhost:3000/api/v1/sync/pull/0?schemaVersion=26"'
+puts ""
+puts "Documentation:"
+puts "  README.md              - Overview and quick start"
+puts "  WATERMELONDB_SETUP.md  - Detailed setup guide"
+puts "  API_EXAMPLES.md        - API usage examples"
+puts ""
+puts "Happy syncing! 🌊"
+puts "=" * 50
+
